@@ -23,6 +23,7 @@ class StripeGateway:
         return self.client.refunds.create(charge=charge_id)
 
     def charge(self, payment_method, amount):
+        self._ensure_client()
         params = {
             "amount": amount,
             "currency": "krw",
